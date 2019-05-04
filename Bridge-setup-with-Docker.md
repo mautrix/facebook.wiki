@@ -30,7 +30,7 @@ Create a directory as in step #0 and create `docker-compose.yml` that contains s
 version: "3.7"
 
 services:
-  mautrix-telegram:
+  mautrix-facebook:
     container_name: mautrix-facebook
     image: tulir/mautrix-facebook:<version>
     restart: unless-stopped

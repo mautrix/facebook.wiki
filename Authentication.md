@@ -16,5 +16,5 @@ Also, until [matrix-org/synapse#2954](https://github.com/matrix-org/synapse/issu
 
 As with the Messenger account login, you must do this in a private chat with the bridge bot.
 
-1. Ask for login methods with `login-matrix <access token>`
+1. Log in with `login-matrix <access token>`
 2. After logging in, the default Matrix puppet of your Messenger account should leave rooms and your account should join all rooms the puppet was in automatically.

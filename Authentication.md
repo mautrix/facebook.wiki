@@ -8,11 +8,8 @@
 Note that in some cases, Facebook might decide your account has suspicious activity and block you until you do some tasks like adding a phone number. If you have problems with that, you can try enabling 2-factor authentication and using the `login-cookie` flow instead of the normal `login` command:
 
 0. Open a private chat with the bridge bot. Usually `@facebookbot:your.server`
-1. Get your browser's user agent string (e.g. using https://maunium.net/ua)
-2. Send `set-ua <user agent string>` to the bridge bot
-3. Log into Facebook normally in your browser (skip this step if you're already logged in)
-4. Send `login-cookie` to the bridge bot
-5. Follow the instructions given by the bot
+1. Send `login-cookie` to the bridge bot
+2. Follow the instructions given by the bot
 
 ## Double puppeting
 

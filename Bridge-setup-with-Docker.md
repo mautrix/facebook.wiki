@@ -36,6 +36,8 @@ services:
     container_name: mautrix-facebook
     image: dock.mau.dev/tulir/mautrix-facebook:latest
     restart: unless-stopped
+    ports:
+      - '29319:29319'
     volumes:
     - .:/data
 ```

@@ -21,5 +21,7 @@ Also, until [matrix-org/synapse#2954](https://github.com/matrix-org/synapse/issu
 
 As with the Messenger account login, you must do this in a private chat with the bridge bot.
 
-1. Log in with `login-matrix <access token>`
-2. After logging in, the default Matrix puppet of your Messenger account should leave rooms and your account should join all rooms the puppet was in automatically.
+1. Log in on the homeserver to get an access token, for example with the command `curl -XPOST -d '{"type":"m.login.password","user":"example","password":"wordpass","initial_device_display_name":"mautrix-hangouts"}' "https://example.com/_matrix/client/r0/login"`
+2. If not already, use `login` to log into messenger (see previous section)
+3. Send `login-matrix <access token>` to the bridge bot
+4. After logging in, the default Matrix puppet of your Messenger account should leave rooms and your account should join all rooms the puppet was in automatically.

@@ -11,17 +11,17 @@
 2. Install the bridge with `pip install --upgrade mautrix-facebook`.
    * If you want the master branch instead of a release, use `pip install --upgrade https://github.com/tulir/mautrix-facebook/tarball/master#egg=mautrix-facebook`.
 3. Copy `example-config.yaml` to `config.yaml`.
-4. Update the config to your liking. You'll at least need to change the homeserver settings.
+4. Update the config to your liking. You'll at least need to change the homeserver and database settings, and add yourself to the permissions section.
 5. Generate the appservice registration with `python -m mautrix_facebook -g`.
    You can use the `-c` and `-r` flags to change the location of the config and registration files.
    They default to `config.yaml` and `registration.yaml` respectively.
 6. Add the path to the registration file to your Synapse's `homeserver.yaml` under `app_service_config_files`. Restart Synapse to apply changes.
-7. Create the database with `alembic upgrade head`. If you have a custom config path, use `alembic -x config=/path/to/config.yaml upgrade head`
+7. <del>Create the database with `alembic upgrade head`. If you have a custom config path, use `alembic -x config=/path/to/config.yaml upgrade head`</del> No longer needed in v0.2.0 and up.
 8. Run the bridge `python -m mautrix_facebook`.
 
 ### Upgrading
 1. Run the bridge install command again (install step #2).
-2. Update the database with the command in install step #7.
+2. <del>Update the database with the command in install step #7.</del>
 
 ## Development setup
 0. Clone the repository.
@@ -35,4 +35,4 @@
 1. Pull changes from Git.
 2. Update dependencies with `pip install --upgrade -r requirements.txt`.
    * If you installed optional dependencies, run the same `pip` command as when installing them, but with `--upgrade`
-3. Update the database with the command in install step #7.
+3. <del>Update the database with the command in install step #7.</del>

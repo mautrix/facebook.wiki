@@ -1,4 +1,4 @@
-**This page is a draft. The new version has not been merged into master yet.**
+**The new version is on master, but is not in a tagged release yet**
 
 Version 0.2.0 of the bridge includes some major breaking changes:
 

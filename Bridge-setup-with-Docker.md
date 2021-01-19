@@ -1,6 +1,7 @@
 ## Requirements
 * Docker
 * A Matrix homeserver that supports application services (e.g. [Synapse](https://github.com/matrix-org/synapse))
+* A PostgreSQL server. You can use the same one you use for Synapse or run another instance in a Docker container.
 
 ## Setup
 Docker images are hosted on [dock.mau.dev](https://mau.dev/tulir/mautrix-facebook/container_registry)
@@ -12,15 +13,16 @@ Docker images are hosted on [dock.mau.dev](https://mau.dev/tulir/mautrix-faceboo
    ```
    docker run --rm -v `pwd`:/data:z dock.mau.dev/tulir/mautrix-facebook:latest
    ```
-3. Update the config to your liking. Don't forget to change the `address` and `domain` to match those of your server. Don't change the database URI if using SQLite.
+3. Update the config to your liking. You'll at least need to change the homeserver and database settings, and add yourself to the permissions section.
 4. Generate the appservice registration by running the container again, same command as above.
 5. Add the path to the registration file to your Synapse's `homeserver.yaml` under the `app_service_config_files` section:
 `app_service_config_files: ["/path/to/your/mautrix-facebook/registration.yaml"]`
 6. Restart Synapse to apply changes.
 7. Run the bridge:
    ```
-   docker run --restart unless-stopped -p 29319:29319 -v `pwd`:/data:z dock.mau.dev/tulir/mautrix-facebook:latest
+   docker run --restart unless-stopped -v `pwd`:/data:z dock.mau.dev/tulir/mautrix-facebook:latest
    ```
+   If your Synapse is outside Docker, add `-p 29319:29319` before `-v ...` to expose the bridge port.
 
 ## Upgrading
 1. Pull the new version (setup step 1)

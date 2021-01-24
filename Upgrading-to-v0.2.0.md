@@ -6,7 +6,9 @@ Version 0.2.0 of the bridge includes some major breaking changes:
 * There are database schema changes that can not be reversed. Taking a backup before upgrading is recommended. Additionally, only PostgreSQL is supported, see below for SQLite migration instructions.
 
 ## SQLite migration
-If you're using SQLite and want to keep your existing portal rooms, you must migrate the database to Postgres first. The bridge includes a simple script similar to mautrix-telegram's [DBMS migration](https://github.com/tulir/mautrix-telegram/wiki/Database-management-system-migration). It can be ran using
+If you're using SQLite and want to keep your existing portal rooms, you must migrate the database to Postgres first. If you don't care about keeping existing portal rooms, you can use `clean-rooms` for cleaning up old portals and enable backfilling in the config to get message history in the new portals.
+
+The bridge includes a simple script similar to mautrix-telegram's [DBMS migration](https://github.com/tulir/mautrix-telegram/wiki/Database-management-system-migration):
 
 ```bash
 $ python -m mautrix_facebook.db.legacy_migrate -f <source db> -t <target db>

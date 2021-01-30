@@ -9,7 +9,7 @@
    1. Create with `virtualenv -p /usr/bin/python3 .`
    2. Activate with `source ./bin/activate`
 2. Install the bridge with `pip install --upgrade mautrix-facebook`.
-   * If you want the master branch instead of a release, use `pip install --upgrade https://github.com/tulir/mautrix-facebook/tarball/master#egg=mautrix-facebook`.
+   * If you want the master branch instead of a release, use `pip install --upgrade 'git+https://github.com/tulir/mautrix-facebook.git#egg=mautrix-facebook[all]'`.
 3. Copy `example-config.yaml` to `config.yaml`.
 4. Update the config to your liking. You'll at least need to change the homeserver and database settings, and add yourself to the permissions section.
 5. Generate the appservice registration with `python -m mautrix_facebook -g`.
